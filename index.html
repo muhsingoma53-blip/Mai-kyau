@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earn Rewards Hub</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f7fc;
+}
+
+header{
+background:#0066ff;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.balance-box{
+background:white;
+margin:15px;
+padding:20px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+padding:15px;
+}
+
+nav button{
+background:#0066ff;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.page{
+display:none;
+padding:20px;
+text-align:center;
+}
+
+#home{
+display:block;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+margin:15px auto;
+max-width:500px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.action-btn{
+background:green;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:10px;
+cursor:pointer;
+margin-top:10px;
+}
+
+input{
+padding:10px;
+width:250px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+video{
+width:100%;
+max-width:500px;
+border-radius:10px;
+}
+
+.msg{
+margin-top:10px;
+font-weight:bold;
+color:green;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>Earn Rewards Hub</h1>
+<p>Watch Videos • Complete Tasks • Earn Rewards</p>
+</header>
+
+<div class="balance-box">
+<h2>Balance: ₦<span id="topBalance">0</span></h2>
+</div>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('videos')">Videos</button>
+<button onclick="showPage('tasks')">Tasks</button>
+<button onclick="showPage('balance')">Balance</button>
+<button onclick="showPage('withdraw')">Withdraw</button>
+</nav>
+
+<div id="home" class="page">
+<div class="card">
+<h2>Welcome</h2>
+<p>Watch one video daily and complete one task daily.</p>
+<p>Reward per Video: ₦10,000</p>
+<p>Reward per Task: ₦10,000</p>
+</div>
+</div>
+
+<div id="videos" class="page">
+<div class="card">
+<h2>Daily Video</h2>
+
+<video controls>
+<source src="sample.mp4" type="video/mp4">
+</video>
+
+<br>
+
+<button class="action-btn" onclick="watchVideo()">
+Claim ₦10,000
+</button>
+
+<p id="videoMsg" class="msg"></p>
+</div>
+</div>
+
+<div id="tasks" class="page">
+<div class="card">
+<h2>Daily Task</h2>
+
+<p>Visit our partner page and complete today's task.</p>
+
+<button class="action-btn" onclick="completeTask()">
+Complete Task
+</button>
+
+<p id="taskMsg" class="msg"></p>
+</div>
+</div>
+
+<div id="balance" class="page">
+<div class="card">
+<h2>Your Balance</h2>
+<h1>₦<span id="balanceValue">0</span></h1>
+</div>
+</div>
+
+<div id="withdraw" class="page">
+<div class="card">
+<h2>Withdraw Funds</h2>
+
+<p>Minimum Balance Required: ₦300,000</p>
+
+<input placeholder="Account Number">
+
+<br><br>
+
+<button class="action-btn" onclick="withdrawMoney()">
+Withdraw
+</button>
+
+<p id="withdrawMsg" class="msg"></p>
+</div>
+</div>
+
+<script>
+
+function showPage(id){
+
+document.querySelectorAll('.page').forEach(page=>{
+page.style.display='none';
+});
+
+document.getElementById(id).style.display='block';
+
+updateBalance();
+
+}
+
+let balance =
+parseInt(localStorage.getItem("balance")) || 0;
+
+function updateBalance(){
+
+balance =
+parseInt(localStorage.getItem("balance")) || 0;
+
+document.getElementById("topBalance").innerText =
+balance;
+
+let b =
+document.getElementById("balanceValue");
+
+if(b){
+b.innerText = balance;
+}
+
+}
+
+function watchVideo(){
+
+if(localStorage.getItem("videoDone")){
+
+document.getElementById("videoMsg").innerText =
+"You already claimed today's video reward.";
+
+return;
+
+}
+
+balance += 10000;
+
+localStorage.setItem("balance", balance);
+localStorage.setItem("videoDone", "yes");
+
+updateBalance();
+
+document.getElementById("videoMsg").innerText =
+"₦10,000 added successfully!";
+
+}
+
+function completeTask(){
+
+if(localStorage.getItem("taskDone")){
+
+document.getElementById("taskMsg").innerText =
+"You already completed today's task.";
+
+return;
+
+}
+
+balance += 10000;
+
+localStorage.setItem("balance", balance);
+localStorage.setItem("taskDone", "yes");
+
+updateBalance();
+
+document.getElementById("taskMsg").innerText =
+"₦10,000 added successfully!";
+
+}
+
+function withdrawMoney(){
+
+let bal =
+parseInt(localStorage.getItem("balance")) || 0;
+
+if(bal >= 300000){
+
+document.getElementById("withdrawMsg").innerText =
+"Withdrawal Request Submitted.";
+
+}else{
+
+document.getElementById("withdrawMsg").innerText =
+"Minimum ₦300,000 required.";
+
+}
+
+}
+
+updateBalance();
+
+</script>
+
+</body>
+</html>
